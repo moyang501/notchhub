@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotchHub — 你的瀏海，終於有點用了</title>
+<meta name="description" content="把音樂、行事曆、剪貼簿、抽屜、壓圖、AirDrop、來電與臉部解鎖收進 MacBook 的瀏海。免費試用 7 天，US$7.99 一次買斷。">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+  /* Design system: 4 colors (ink, paper, brand blue from the app icon, lime for the slap moments),
+     Bricolage Grotesque for Latin display + PingFang/Noto Sans TC for Chinese, 8px grid. */
+  :root {
+    --ink: #121116;
+    --paper: #f5f2ec;
+    --blue: oklch(0.58 0.2 262);
+    --lime: oklch(0.93 0.2 125);
+    --ink-2: color-mix(in oklch, var(--ink) 62%, var(--paper));
+    --line: color-mix(in oklch, var(--ink) 12%, var(--paper));
+    --display: "Bricolage Grotesque", "PingFang TC", "Noto Sans TC", sans-serif;
+    --body: "PingFang TC", "Noto Sans TC", -apple-system, sans-serif;
+    --r: 24px;
+    --ease: cubic-bezier(.2, .9, .25, 1.15);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--body); background: var(--paper); color: var(--ink); line-height: 1.65; font-size: 17px;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 56px; padding: 0 28px; border-radius: 999px;
+    font: 600 17px var(--body); text-decoration: none; border: 0; cursor: pointer;
+    transition: transform .25s var(--ease), background .2s; }
+  .btn:hover { transform: translateY(-2px) scale(1.03); }
+  .btn:active { transform: scale(.97); }
+  .btn.primary { background: var(--ink); color: var(--paper); }
+  .btn.ghost { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .btn:focus-visible, button:focus-visible, [role=button]:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+  /* Nav */
+  .nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px) saturate(1.4);
+    background: color-mix(in oklch, var(--paper) 80%, transparent); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 800 20px var(--display); text-decoration: none; }
+  .brand img { width: 32px; height: 32px; }
+  .nav nav { display: flex; gap: 32px; font-size: 15px; color: var(--ink-2); }
+  .nav nav a { text-decoration: none; } .nav nav a:hover { color: var(--ink); }
+  .nav .btn { height: 40px; padding: 0 18px; font-size: 15px; }
+
+  /* Hero */
+  .hero { padding: 96px 0 0; text-align: center; }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 600; padding: 6px 14px;
+    border-radius: 999px; background: color-mix(in oklch, var(--blue) 12%, var(--paper)); color: var(--blue); }
+  .hero h1 { font-size: clamp(48px, 8.4vw, 112px); line-height: 1.02; margin: 24px auto; }
+  .hero h1 em { font-style: normal; color: var(--blue); }
+  .hero .lead { font-size: 20px; color: var(--ink-2); max-width: 36em; margin: 0 auto 40px; }
+  .cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .fine { font-size: 14px; color: var(--ink-2); margin-top: 16px; }
+
+  /* The screen: a MacBook top edge whose notch grows on hover — the product in one gesture. */
+  .screen { position: relative; margin: 80px auto 0; max-width: 1040px; height: 340px; border-radius: 28px 28px 0 0;
+    background: radial-gradient(120% 90% at 50% 0%, oklch(0.42 0.12 262) 0%, oklch(0.22 0.05 262) 55%, var(--ink) 100%);
+    overflow: hidden; border: 10px solid var(--ink); border-bottom: 0; }
+  .menubar { height: 32px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px;
+    color: rgba(255,255,255,.85); font-size: 13px; font-weight: 600; }
+  .notch { position: absolute; top: 0; left: 50%; translate: -50% 0; width: 200px; height: 32px; background: #000;
+    border-radius: 0 0 16px 16px; color: #fff; cursor: pointer; overflow: hidden;
+    transition: width .55s var(--ease), height .55s var(--ease), border-radius .4s; }
+  .notch .mini { position: absolute; inset: 0 14px; display: flex; align-items: center; justify-content: space-between; transition: opacity .2s; }
+  .notch .mini img { width: 20px; height: 20px; border-radius: 5px; }
+  .notch .panel { position: absolute; inset: 44px 20px 20px; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 12px;
+    opacity: 0; transition: opacity .25s; text-align: left; }
+  .screen:hover .notch, .notch.open { width: min(640px, 92%); height: 220px; border-radius: 0 0 40px 40px; }
+  .screen:hover .notch .mini, .notch.open .mini { opacity: 0; }
+  .screen:hover .notch .panel, .notch.open .panel { opacity: 1; transition-delay: .2s; }
+  .w { background: #17171c; border-radius: 18px; padding: 14px; font-size: 12px; color: rgba(255,255,255,.6); }
+  .w strong { display: block; color: #fff; font-size: 14px; margin-top: 4px; }
+  .art { width: 56px; height: 56px; border-radius: 12px; background: linear-gradient(135deg, var(--blue), oklch(0.75 0.15 200)); float: left; margin-right: 12px; }
+  .eq { display: flex; gap: 3px; align-items: flex-end; height: 18px; margin-top: 8px; }
+  .eq i { width: 4px; border-radius: 2px; background: var(--lime); animation: eq .9s ease-in-out infinite alternate; }
+  .eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}.eq i:nth-child(5){animation-delay:.6s}
+  @keyframes eq { from { height: 3px } to { height: 18px } }
+  .days { display: flex; gap: 6px; margin-top: 8px; }
+  .days span { flex: 1; text-align: center; padding: 4px 0; border-radius: 8px; color: #fff; font-weight: 600; }
+  .days span.on { background: var(--blue); }
+  .hint { position: absolute; bottom: 32px; left: 50%; translate: -50% 0; color: rgba(255,255,255,.55); font-size: 14px;
+    transition: opacity .3s; white-space: nowrap; }
+  .screen:hover .hint { opacity: 0; }
+
+  section { padding: 128px 0; }
+  .head { max-width: 720px; margin-bottom: 56px; }
+  .head h2 { font-size: clamp(36px, 5vw, 64px); line-height: 1.05; margin-bottom: 16px; }
+  .head p { font-size: 19px; color: var(--ink-2); }
+  .kicker { font: 600 14px var(--body); letter-spacing: .08em; color: var(--blue); margin-bottom: 16px; display: block; }
+
+  /* Bento */
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .tile { background: #fff; border-radius: var(--r); padding: 32px; border: 1px solid var(--line); position: relative;
+    transition: transform .4s var(--ease), box-shadow .4s; overflow: hidden; }
+  .tile:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -24px color-mix(in oklch, var(--ink) 30%, transparent); }
+  .tile svg { width: 28px; height: 28px; stroke: var(--blue); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tile h3 { font-size: 24px; margin: 24px 0 8px; }
+  .tile p { color: var(--ink-2); font-size: 16px; }
+  .s2 { grid-column: span 2 } .s3 { grid-column: span 3 } .s4 { grid-column: span 4 }
+  .tile.dark { background: var(--ink); color: var(--paper); border: 0; }
+  .tile.dark p { color: color-mix(in oklch, var(--paper) 65%, var(--ink)); }
+  .tile.dark svg { stroke: var(--lime); }
+  .tile.blue { background: var(--blue); color: #fff; border: 0; }
+  .tile.blue p { color: rgba(255,255,255,.8); } .tile.blue svg { stroke: #fff; }
+  .big { font: 800 clamp(40px, 5vw, 72px)/1 var(--display); letter-spacing: -0.03em; margin-top: 24px; }
+
+  /* Slap */
+  .slap { background: var(--ink); color: var(--paper); overflow: hidden; }
+  .slap .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .slap .head p { color: color-mix(in oklch, var(--paper) 65%, var(--ink)); }
+  .slap .kicker { color: var(--lime); }
+  .stage { position: relative; display: grid; place-items: center; min-height: 480px; user-select: none; -webkit-user-select: none; }
+  .face { border: 0; background: none; padding: 0; cursor: pointer; width: min(380px, 80vw); transition: transform .15s; }
+  .face img { width: 100%; display: block; pointer-events: none; filter: drop-shadow(0 32px 48px rgba(0,0,0,.5)); }
+  .face:hover { transform: rotate(-3deg) scale(1.02); }
+  .face.hit { animation: hit .5s var(--ease); }
+  @keyframes hit { 0%{transform:none} 18%{transform:rotate(-16deg) scale(.88,1.08)} 40%{transform:rotate(9deg) scale(1.06,.95)} 65%{transform:rotate(-4deg)} 100%{transform:none} }
+  .say { position: absolute; top: 8px; left: 50%; translate: -50% 0; font: 800 clamp(24px, 3vw, 36px)/1.2 var(--display);
+    color: var(--lime); text-align: center; width: 100%; opacity: 0; transform: translateY(12px) scale(.9);
+    transition: .35s var(--ease); pointer-events: none; }
+  .say.show { opacity: 1; transform: none; }
+  .meter { display: flex; gap: 32px; margin-top: 40px; }
+  .meter div { font-size: 14px; color: color-mix(in oklch, var(--paper) 55%, var(--ink)); }
+  .meter b { display: block; font: 800 48px/1 var(--display); color: var(--paper); margin-bottom: 4px; }
+  .ring { position: absolute; width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--lime);
+    pointer-events: none; animation: ring .6s ease-out forwards; translate: -50% -50%; }
+  @keyframes ring { from { scale: .2; opacity: 1 } to { scale: 2.4; opacity: 0 } }
+
+  /* Price */
+  .price .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .card { background: #fff; border-radius: 32px; padding: 48px; border: 1px solid var(--line);
+    box-shadow: 0 40px 80px -40px color-mix(in oklch, var(--blue) 45%, transparent); }
+  .card .amt { font: 800 96px/1 var(--display); letter-spacing: -0.04em; }
+  .card .amt small { font-size: 24px; color: var(--ink-2); letter-spacing: 0; }
+  .card ul { list-style: none; padding: 0; margin: 32px 0; display: grid; gap: 12px; }
+  .card li { display: flex; gap: 12px; align-items: baseline; }
+  .card li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); translate: 0 -2px; }
+  .card .btn { width: 100%; justify-content: center; }
+  .card .btn + .btn { margin-top: 12px; }
+
+  /* FAQ */
+  .faq .wrap { max-width: 840px; }
+  details { border-top: 1px solid var(--line); padding: 24px 0; }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { font: 600 20px var(--body); cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font: 500 28px/1 var(--display); color: var(--blue); transition: transform .3s var(--ease); }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin-top: 12px; color: var(--ink-2); max-width: 40em; }
+
+  footer { border-top: 1px solid var(--line); padding: 48px 0 64px; font-size: 14px; color: var(--ink-2); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  footer p { max-width: 560px; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s, transform .8s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .nav nav { display: none; }
+    .bento { grid-template-columns: 1fr; } .s2, .s3, .s4 { grid-column: auto; }
+    .slap .wrap, .price .wrap { grid-template-columns: 1fr; }
+    .screen { height: 320px; }
+    .notch .panel { grid-template-columns: 1fr 1fr; } .notch .panel .w:last-child { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/icon.png" alt="">NotchHub</a>
+    <nav><a href="#features">功能</a><a href="#slap">打他</a><a href="#price">價格</a><a href="#faq">常見問題</a></nav>
+    <a class="btn primary" data-link="download" href="#">免費下載</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow">macOS 15+ · 免費試用 7 天</span>
+      <h1>你的瀏海，<br>終於<em>有點用</em>了。</h1>
+      <p class="lead">音樂、行事曆、剪貼簿、抽屜、壓圖、AirDrop、來電與臉部解鎖，全部收進 MacBook 的瀏海。附一張欠打的臭臉，真的可以打。</p>
+      <div class="cta">
+        <a class="btn primary" data-link="download" href="#">下載並免費試用</a>
+        <a class="btn ghost" data-link="buy" href="#">US$7.99 買斷</a>
+      </div>
+      <p class="fine">不用註冊，不用信用卡。</p>
+
+      <div class="screen">
+        <div class="menubar"><span>NotchHub</span><span>週五 14:02</span></div>
+        <div class="notch" id="notch" role="button" tabindex="0" aria-label="展開示範瀏海">
+          <div class="mini"><img src="assets/icon.png" alt=""><div class="eq" style="margin:0"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="panel" aria-hidden="true">
+            <div class="w"><div class="art"></div>正在播放<strong>Late Night Drive</strong><div class="eq"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="w">十二月<strong>下午 2:30 設計會議</strong><div class="days"><span>3</span><span>4</span><span class="on">5</span><span>6</span></div></div>
+            <div class="w">抽屜<strong>4 個檔案</strong>先幫你顧著</div>
+          </div>
+        </div>
+        <span class="hint">把滑鼠移到瀏海上 ↑</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="kicker">功能</span>
+        <h2>碰一下瀏海，<br>它就長大給你看。</h2>
+        <p>每一樣都是你每天會用到的小事，現在都不用離開正在做的視窗。</p>
+      </div>
+      <div class="bento">
+        <div class="tile s4 dark reveal">
+          <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <h3>音樂就在瀏海裡</h3>
+          <p>封面、歌名、跟著節奏跳的音波。上一首、暫停、下一首，滑過去就能按。</p>
+        </div>
+        <div class="tile s2 blue reveal">
+          <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M8 12h.01M16 12h.01M9 16c1.5 1 4.5 1 6 0"/></svg>
+          <h3>看一眼就解鎖</h3>
+          <p>臉部辨識全在你的 Mac 上跑，資料不出門。</p>
+        </div>
+        <div class="tile s2 reveal">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+          <h3>行事曆</h3>
+          <p>兩指左右滑整排日期，有行程的日子亮彩色小點。</p>
+        </div>
+        <div class="tile s2 reveal">
+          <svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+          <h3>剪貼簿</h3>
+          <p>記住最近 1 到 6 筆，點一下再貼一次。</p>
+        </div>
+        <div class="tile s2 reveal">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg>
+          <h3>抽屜</h3>
+          <p>檔案先丟進來顧著，拖出去就是原檔搬過去，不會多一份。</p>
+        </div>
+        <div class="tile s3 reveal">
+          <svg viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>
+          <h3>壓扁它</h3>
+          <p>把圖丟進去，能多小就多小，畫面看起來不變。</p>
+          <div class="big">9 MB → 354 KB</div>
+        </div>
+        <div class="tile s3 reveal">
+          <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          <h3>來電、AirDrop、音量亮度</h3>
+          <p>iPhone 來電直接秀出是誰；檔案往瀏海一丟就 AirDrop；按音量鍵有一條漂亮的進度條。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slap" id="slap">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="head" style="margin-bottom:0">
+          <span class="kicker">對，你可以打他</span>
+          <h2>拍一下 MacBook，<br>他會叫給你聽。</h2>
+          <p>NotchHub 用 MacBook 的動作感測器聽你拍電腦。越用力，他反應越大，叫聲音量也能自己調。這裡先讓你用滑鼠試，點越快越激烈。</p>
+        </div>
+        <div class="meter">
+          <div><b id="count">0</b>今天被你打了</div>
+          <div><b id="level">—</b>力道</div>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="say" id="say"></div>
+        <button class="face" id="face" aria-label="拍一下臭臉"><img src="assets/icon.png" alt="NotchHub 的臭臉"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="price" id="price">
+    <div class="wrap">
+      <div class="head reveal" style="margin-bottom:0">
+        <span class="kicker">價格</span>
+        <h2>先玩 7 天，<br>喜歡再帶他回家。</h2>
+        <p>沒有訂閱，沒有月費。一次付清，之後的更新會自動送到你的 Mac。</p>
+      </div>
+      <div class="card reveal">
+        <div style="font-weight:600">NotchHub 個人授權</div>
+        <div class="amt">$7.99 <small>USD</small></div>
+        <ul>
+          <li>前 7 天所有功能免費用</li>
+          <li>付款後金鑰寄到你的信箱</li>
+          <li>設定 → 授權，貼上金鑰就啟用</li>
+          <li>內建自動更新</li>
+        </ul>
+        <a class="btn primary" data-link="buy" href="#">買一份 US$7.99</a>
+        <a class="btn ghost" data-link="download" href="#">先下載試用</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <div class="head reveal"><span class="kicker">常見問題</span><h2>你可能想問</h2></div>
+      <details><summary>我的 Mac 能用嗎？</summary><p>需要 macOS 15 以上。有瀏海的 MacBook 效果最好；沒有瀏海的 Mac 會在螢幕上方中間放一個假瀏海。拍打功能需要內建動作感測器的 MacBook。</p></details>
+      <details><summary>試用結束會怎樣？</summary><p>打開瀏海時會變成請你買他的小畫面，臭臉也不給打，臉部解鎖會停用。輸入金鑰後馬上恢復，設定都還在。</p></details>
+      <details><summary>金鑰怎麼拿？</summary><p>付款完成後，金鑰會寄到你付款時填的信箱。打開 NotchHub 設定 → 授權，整串貼上按啟用就好。</p></details>
+      <details><summary>怎麼更新？</summary><p>NotchHub 每天會自動檢查新版本，也可以在設定 → 一般 → 立即檢查更新。</p></details>
+      <details><summary>臉部資料會被傳出去嗎？</summary><p>不會。臉部辨識全部在你的 Mac 上執行，資料只存在你自己的電腦。</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="color:var(--ink)">NotchHub</strong> © 2026</div>
+    <p>臉部解鎖改自 Glance（MIT License）。辨識模型 SFace（OpenCV Zoo，Apache License 2.0）。拍打叫聲由 Elijahbaby 錄製（Freesound，CC0）。自動更新使用 Sparkle（MIT License）。</p>
+  </div>
+</footer>
+
+<script>
+  // Fill in before publishing.
+  const GITHUB_USER = "moyang501";
+  const LINKS = {
+    buy: "https://buy.stripe.com/4gM8wR9fs9hhe2kb46fjG01",
+    download: `https://github.com/${GITHUB_USER}/notchhub/releases/latest/download/NotchHub.dmg`,
+  };
+  document.querySelectorAll("[data-link]").forEach(a => a.href = LINKS[a.dataset.link]);
+
+  const notch = document.getElementById("notch");
+  const toggle = () => notch.classList.toggle("open");
+  // Open the demo once on load so nobody misses what the product does.
+  setTimeout(() => notch.classList.add("open"), 1200);
+  notch.addEventListener("click", toggle);
+  notch.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  const lines = {
+    輕: ["欸，摸我幹嘛？", "這樣輕輕的…很癢耶", "想我就直說嘛", "嗯？要約嗎？", "害羞了齁"],
+    中: ["嗯～再來一下？", "討厭啦，打這麼準", "你這是在撩我嗎？", "痛…但我不討厭", "被你打到臉紅了啦"],
+    重: ["啊～好猛！", "這麼用力，是想要我嗎？", "我喜歡你粗魯的樣子", "輕一點啦，人家會壞掉"],
+    連打: ["一直打…你是不是對我有意思？", "停～人家心跳好快", "你再這樣我要愛上你了喔", "打這麼勤，乾脆搬來跟我住"],
+  };
+  const sounds = {
+    輕: ["assets/male_light_692789_03.m4a"],
+    中: ["assets/male_medium_692788_00.m4a", "assets/male_medium_692789_16.m4a"],
+    重: ["assets/male_hard_692789_13.m4a"],
+  };
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const face = document.getElementById("face"), say = document.getElementById("say"), stage = document.getElementById("stage");
+  const countEl = document.getElementById("count"), levelEl = document.getElementById("level");
+  let count = 0, recent = [], timer;
+
+  face.addEventListener("click", e => {
+    const now = Date.now();
+    recent = recent.filter(t => now - t < 1500).concat(now);
+    // Faster clicking counts as harder slapping.
+    const level = recent.length >= 4 ? "連打" : ["輕", "輕", "中", "重"][recent.length];
+    countEl.textContent = ++count;
+    levelEl.textContent = level;
+
+    face.classList.remove("hit"); void face.offsetWidth; face.classList.add("hit");
+    say.textContent = pick(lines[level]);
+    say.classList.add("show");
+    clearTimeout(timer); timer = setTimeout(() => say.classList.remove("show"), 1800);
+
+    const a = new Audio(pick(sounds[level === "連打" ? "重" : level]));
+    a.volume = .7; a.play().catch(() => {});
+
+    const r = stage.getBoundingClientRect(), ring = document.createElement("span");
+    ring.className = "ring";
+    ring.style.left = ((e.clientX || r.left + r.width / 2) - r.left) + "px";
+    ring.style.top = ((e.clientY || r.top + r.height / 2) - r.top) + "px";
+    stage.appendChild(ring); setTimeout(() => ring.remove(), 600);
+  });
+</script>
+</body>
+</html>
