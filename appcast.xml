@@ -3,6 +3,18 @@
   <channel>
     <title>NotchHub</title>
     <item>
+      <title>NotchHub 0.7</title>
+      <description><![CDATA[更新改用增量更新包，之後更新只需下載幾百 KB；購買按鈕改連官網]]></description>
+      <pubDate>Fri, 04 Dec 2026 20:50:45 +0000</pubDate>
+      <sparkle:version>6</sparkle:version>
+      <sparkle:shortVersionString>0.7</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.7/NotchHub.dmg" sparkle:edSignature="eAuizgWaFdob+DRNHsaVoUOW0FGhJ9tcNrpMYGloGXWKHB960JtDm5E0PJeBjw2X/JXeOzW1XNLhGnvMi8HGCg==" length="46499201" type="application/octet-stream"/>
+      <sparkle:deltas>
+        <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.7/NotchHub-5-6.delta" sparkle:deltaFrom="5" sparkle:edSignature="BnsLY11D/1/dDhJzkxgjnSSn8+Lm2oGC7tkjXJDEu2zQ9XyhjgurywYZMIMyR2DDqsyOzFZ5rKxfH25d0NeBAg==" length="9270" type="application/octet-stream"/>
+      </sparkle:deltas>
+    </item>
+    <item>
       <title>NotchHub 0.6</title>
       <description><![CDATA[購買後自動取得授權金鑰]]></description>
       <pubDate>Fri, 04 Dec 2026 19:59:47 +0000</pubDate>
