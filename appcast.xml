@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>NotchHub</title>
+    <item>
+      <title>NotchHub 0.5</title>
+      <description><![CDATA[第一版：音樂、行事曆、剪貼簿、抽屜、壓圖、AirDrop、來電、臉部解鎖、拍打臭臉]]></description>
+      <pubDate>Fri, 04 Dec 2026 19:07:34 +0000</pubDate>
+      <sparkle:version>4</sparkle:version>
+      <sparkle:shortVersionString>0.5</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.5/NotchHub.dmg" sparkle:edSignature="ccUGE1nf0/29RblzCgFddcptS37hI/OGSTbATIM2YpBIetPTbU41txdpAjBC+G/uD7KgzYKu/EyaBi6UUXbICw==" length="46489194" type="application/octet-stream"/>
+    </item>
+  </channel>
+</rss>
