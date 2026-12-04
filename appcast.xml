@@ -3,6 +3,15 @@
   <channel>
     <title>NotchHub</title>
     <item>
+      <title>NotchHub 0.6</title>
+      <description><![CDATA[購買後自動取得授權金鑰]]></description>
+      <pubDate>Fri, 04 Dec 2026 19:59:47 +0000</pubDate>
+      <sparkle:version>5</sparkle:version>
+      <sparkle:shortVersionString>0.6</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.6/NotchHub.dmg" sparkle:edSignature="+148jjqlCS8r/N1gL6BNkQPcnWsRhkRZNpFRAI6oPnV35GszEldL35lVfzOR3CuL3H64C3zA+9+xGhF7PNajCA==" length="46499243" type="application/octet-stream"/>
+    </item>
+    <item>
       <title>NotchHub 0.5</title>
       <description><![CDATA[第一版：音樂、行事曆、剪貼簿、抽屜、壓圖、AirDrop、來電、臉部解鎖、拍打臭臉]]></description>
       <pubDate>Fri, 04 Dec 2026 19:07:34 +0000</pubDate>
