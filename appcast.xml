@@ -3,6 +3,18 @@
   <channel>
     <title>NotchHub</title>
     <item>
+      <title>NotchHub 0.8</title>
+      <description><![CDATA[臉部登錄更容易拍到各個角度（以正面為基準、容許短暫抖動、更早放寬）；加入解鎖診斷紀錄]]></description>
+      <pubDate>Sat, 05 Dec 2026 02:48:12 +0000</pubDate>
+      <sparkle:version>7</sparkle:version>
+      <sparkle:shortVersionString>0.8</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.8/NotchHub.dmg" sparkle:edSignature="LcFy0Wmzi+GkTk4jgBfKpOK1hKsE1tWu7YqxhH2rKI6oNhlya/OYeU2n2xu7zilcN49V/264Z5vBCon79ZDMAg==" length="46504121" type="application/octet-stream"/>
+      <sparkle:deltas>
+        <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.8/NotchHub-6-7.delta" sparkle:deltaFrom="6" sparkle:edSignature="mALju0Or4JVoUKhr0XR01wGtULskQyS/rFsE09Yh0Gf4ElCvL3pK5CqoFDy+GPXHWa9b7o3LVf9kpRfmxjL4Ag==" length="333226" type="application/octet-stream"/>
+      </sparkle:deltas>
+    </item>
+    <item>
       <title>NotchHub 0.7</title>
       <description><![CDATA[更新改用增量更新包，之後更新只需下載幾百 KB；購買按鈕改連官網]]></description>
       <pubDate>Fri, 04 Dec 2026 20:50:45 +0000</pubDate>
