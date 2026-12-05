@@ -3,6 +3,18 @@
   <channel>
     <title>NotchHub</title>
     <item>
+      <title>NotchHub 0.9.1</title>
+      <description><![CDATA[臉部登錄角度門檻放寬，斜角更容易拍到；診斷紀錄改為存檔]]></description>
+      <pubDate>Sat, 05 Dec 2026 03:18:28 +0000</pubDate>
+      <sparkle:version>9</sparkle:version>
+      <sparkle:shortVersionString>0.9.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.1/NotchHub.dmg" sparkle:edSignature="UTvMMdEXTPZ9Z7EYF2K/tjySUw8kwvJiDUAPQq22SECEcQU4ysPj7YBe4payzu1dV2rC6Y9SoA3kmTX5Q0zZDg==" length="46511251" type="application/octet-stream"/>
+      <sparkle:deltas>
+        <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.1/NotchHub-8-9.delta" sparkle:deltaFrom="8" sparkle:edSignature="QlFu11VYn/iXnStO4q7Hm5s7RNLmSFpMcwzugcaivZsIQtR4RLU6scBhJq4teMoQp2p2ci73q7uRigoi1LGUAw==" length="202990" type="application/octet-stream"/>
+      </sparkle:deltas>
+    </item>
+    <item>
       <title>NotchHub 0.9</title>
       <description><![CDATA[臉部登錄加入診斷紀錄；設定視窗開在目前螢幕正中間]]></description>
       <pubDate>Sat, 05 Dec 2026 03:04:40 +0000</pubDate>
