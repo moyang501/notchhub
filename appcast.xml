@@ -3,6 +3,18 @@
   <channel>
     <title>NotchHub</title>
     <item>
+      <title>NotchHub 0.9.8</title>
+      <description><![CDATA[瀏海更順：AI 執行中的閃閃不再拖慢展開；在 Adobe 等設計軟體複製不再卡住]]></description>
+      <pubDate>Sun, 06 Dec 2026 15:20:53 +0000</pubDate>
+      <sparkle:version>16</sparkle:version>
+      <sparkle:shortVersionString>0.9.8</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.8/NotchHub.dmg" sparkle:edSignature="XSpIz01klhn+xS7smtkxogbBfN/1IF0nAzKvjVYBXhWAssGkQ1i+VG3zFrrHe0o8GDpy720UMYzuioeSaw5jCA==" length="46408215" type="application/octet-stream"/>
+      <sparkle:deltas>
+        <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.8/NotchHub-15-16.delta" sparkle:deltaFrom="15" sparkle:edSignature="1IyEd6QXClv7ST83XauUNNoN+uWsLW/+b/dcBAdXdHnoVyRwr7fS6AL99+Q8kXtPfr3ipdOry29qgya0NAgnAA==" length="334338" type="application/octet-stream"/>
+      </sparkle:deltas>
+    </item>
+    <item>
       <title>NotchHub 0.9.7</title>
       <description><![CDATA[價格改為 US$6.99；新圖示；臉部解鎖動畫收回時對齊瀏海；AI 完成會保留到你回去看；歌曲提示封面邊距對齊]]></description>
       <pubDate>Sun, 06 Dec 2026 14:56:03 +0000</pubDate>
