@@ -3,6 +3,18 @@
   <channel>
     <title>NotchHub</title>
     <item>
+      <title>NotchHub 0.9.4</title>
+      <description><![CDATA[設定裡說清楚律動條為什麼需要「系統音訊錄製」：只在記憶體分析，不錄音、不存檔]]></description>
+      <pubDate>Sun, 06 Dec 2026 12:40:19 +0000</pubDate>
+      <sparkle:version>12</sparkle:version>
+      <sparkle:shortVersionString>0.9.4</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.4/NotchHub.dmg" sparkle:edSignature="C5J0SRVWTuOQorb0776/CfeQUVlSruVkXxA42UrqMZaSHLWZA19WagicVnq/v9jbIKsTlswkFUDGb/55y+AGAw==" length="46618490" type="application/octet-stream"/>
+      <sparkle:deltas>
+        <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.4/NotchHub-11-12.delta" sparkle:deltaFrom="11" sparkle:edSignature="uo4SAERSqEh/rGSuZ8QzPDMifCSHw+HXpHmvm3dMwWzhtHTz+8R5Mm8GKI/sO/Z1xNZJC7+/ngb+h5zp2QC1Bw==" length="17022" type="application/octet-stream"/>
+      </sparkle:deltas>
+    </item>
+    <item>
       <title>NotchHub 0.9.3</title>
       <description><![CDATA[支援英文介面；音樂可隨機、重複、拖曳跳轉、調播放器音量；收合時顯示 AI 執行中／完成；更省電]]></description>
       <pubDate>Sun, 06 Dec 2026 12:31:25 +0000</pubDate>
