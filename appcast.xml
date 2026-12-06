@@ -3,6 +3,18 @@
   <channel>
     <title>NotchHub</title>
     <item>
+      <title>NotchHub 0.9.6</title>
+      <description><![CDATA[設定整理：臉部解鎖改回分頁；AI 工具獨立一頁、一鍵連接 Claude Code／Codex／Gemini；授權併入關於]]></description>
+      <pubDate>Sun, 06 Dec 2026 13:48:38 +0000</pubDate>
+      <sparkle:version>14</sparkle:version>
+      <sparkle:shortVersionString>0.9.6</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.6/NotchHub.dmg" sparkle:edSignature="tWU+Bxm+sDmMwkRUyQdNMcER1ET4KRe0Gs3dpHFNazFVG30rg68ytpRoVNN1aZmbsnFAGb/i8K3cL+2hn07eBQ==" length="46644907" type="application/octet-stream"/>
+      <sparkle:deltas>
+        <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.6/NotchHub-13-14.delta" sparkle:deltaFrom="13" sparkle:edSignature="3LV2RXNcmHRro1DHKsTcubn8nj2iZHMdonP4PGhe44iVLjICT/U8ibxhK55CEDQ38mnyKGOWtU4Xv8q7Ho9kCA==" length="389394" type="application/octet-stream"/>
+      </sparkle:deltas>
+    </item>
+    <item>
       <title>NotchHub 0.9.5</title>
       <description><![CDATA[瀏海更順：番茄鐘與音樂不再白白重畫；窄寬度也有隨機／重複；只開一個工具時放大置中；設定新增音樂、行事曆、剪貼簿分頁]]></description>
       <pubDate>Sun, 06 Dec 2026 13:13:08 +0000</pubDate>
