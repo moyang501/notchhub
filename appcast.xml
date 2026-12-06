@@ -3,6 +3,18 @@
   <channel>
     <title>NotchHub</title>
     <item>
+      <title>NotchHub 0.9.7</title>
+      <description><![CDATA[價格改為 US$6.99；新圖示；臉部解鎖動畫收回時對齊瀏海；AI 完成會保留到你回去看；歌曲提示封面邊距對齊]]></description>
+      <pubDate>Sun, 06 Dec 2026 14:56:03 +0000</pubDate>
+      <sparkle:version>15</sparkle:version>
+      <sparkle:shortVersionString>0.9.7</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.7/NotchHub.dmg" sparkle:edSignature="XbJJTFdGzy/Ba5mbx1HGeiaBdaYav+I1ZusSkYTLQ/FijUbgeKWhwuQs0lVa3y+dpcbJpgtF//k2vzSB1SXcDg==" length="46404930" type="application/octet-stream"/>
+      <sparkle:deltas>
+        <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.7/NotchHub-14-15.delta" sparkle:deltaFrom="14" sparkle:edSignature="jAu7WgO8R4PqtMggR5ebNpweSF5b5xnVNqzsUI8CmCDMajkdgclgdA8kah33tnaYDM7CCDDUm3u6z8QNjDfRAg==" length="985058" type="application/octet-stream"/>
+      </sparkle:deltas>
+    </item>
+    <item>
       <title>NotchHub 0.9.6</title>
       <description><![CDATA[設定整理：臉部解鎖改回分頁；AI 工具獨立一頁、一鍵連接 Claude Code／Codex／Gemini；授權併入關於]]></description>
       <pubDate>Sun, 06 Dec 2026 13:48:38 +0000</pubDate>
