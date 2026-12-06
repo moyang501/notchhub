@@ -3,6 +3,18 @@
   <channel>
     <title>NotchHub</title>
     <item>
+      <title>NotchHub 0.9.3</title>
+      <description><![CDATA[支援英文介面；音樂可隨機、重複、拖曳跳轉、調播放器音量；收合時顯示 AI 執行中／完成；更省電]]></description>
+      <pubDate>Sun, 06 Dec 2026 12:31:25 +0000</pubDate>
+      <sparkle:version>11</sparkle:version>
+      <sparkle:shortVersionString>0.9.3</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.3/NotchHub.dmg" sparkle:edSignature="lGBfhqrNJJgTzFwVnQM9+Jp4x2z98i90OjNfdR89K+XqxT8QGTSQDUMncjyLs3nOMLqp+p0B8fZ7Y00dkNKaDg==" length="46617412" type="application/octet-stream"/>
+      <sparkle:deltas>
+        <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.3/NotchHub-10-11.delta" sparkle:deltaFrom="10" sparkle:edSignature="lK0yODpC+DdWPVIBtggJdsaIToyAzMgiPzcdQHwm1F9LvRsdtrqtpL8VzLCjfCk8JabLIEuvvonLQO84sluBBg==" length="637278" type="application/octet-stream"/>
+      </sparkle:deltas>
+    </item>
+    <item>
       <title>NotchHub 0.9.2</title>
       <description><![CDATA[AI 權限按鈕（Claude Code／Codex／Gemini CLI 可在瀏海按允許或拒絕）；設定頁重新整理；官網改為 notchhub.link]]></description>
       <pubDate>Sun, 06 Dec 2026 11:23:19 +0000</pubDate>
