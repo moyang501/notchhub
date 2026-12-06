@@ -3,6 +3,18 @@
   <channel>
     <title>NotchHub</title>
     <item>
+      <title>NotchHub 0.9.5</title>
+      <description><![CDATA[瀏海更順：番茄鐘與音樂不再白白重畫；窄寬度也有隨機／重複；只開一個工具時放大置中；設定新增音樂、行事曆、剪貼簿分頁]]></description>
+      <pubDate>Sun, 06 Dec 2026 13:13:08 +0000</pubDate>
+      <sparkle:version>13</sparkle:version>
+      <sparkle:shortVersionString>0.9.5</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.5/NotchHub.dmg" sparkle:edSignature="ivbgLhGQ+/b/2VG8bkTzi4V7o5cdbquadX8hgBCcjyEcU4UQNWfiTn9a4YoeU7lLj1K1SyEKPi1DoxIaHmxRDQ==" length="46631555" type="application/octet-stream"/>
+      <sparkle:deltas>
+        <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.5/NotchHub-12-13.delta" sparkle:deltaFrom="12" sparkle:edSignature="Mhu7PiZFCqt1Ojb+DHrn2jZaPuYF37n/qlG613X6fN+sj/iZF/spy7UEeh/NhXAoDHUquX9dHj6C/A6xOHIcAw==" length="358130" type="application/octet-stream"/>
+      </sparkle:deltas>
+    </item>
+    <item>
       <title>NotchHub 0.9.4</title>
       <description><![CDATA[設定裡說清楚律動條為什麼需要「系統音訊錄製」：只在記憶體分析，不錄音、不存檔]]></description>
       <pubDate>Sun, 06 Dec 2026 12:40:19 +0000</pubDate>
