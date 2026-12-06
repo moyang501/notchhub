@@ -3,6 +3,18 @@
   <channel>
     <title>NotchHub</title>
     <item>
+      <title>NotchHub 0.9.9</title>
+      <description><![CDATA[修好瀏海卡頓：播音樂時進度條不再拖慢整個瀏海]]></description>
+      <pubDate>Sun, 06 Dec 2026 15:52:17 +0000</pubDate>
+      <sparkle:version>17</sparkle:version>
+      <sparkle:shortVersionString>0.9.9</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.9/NotchHub.dmg" sparkle:edSignature="U1dPHxcOuZFnEtqA9/Ynx4Tr2DIIfYA+z5if754xOIlgS6qhmOx8edbK+No2DiR1mup+XIUPHLS6Wn37b6gsDw==" length="46407615" type="application/octet-stream"/>
+      <sparkle:deltas>
+        <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.9/NotchHub-16-17.delta" sparkle:deltaFrom="16" sparkle:edSignature="Uc5y+xnroJpXiy0xh0HJVigkG89D9D41APFElPK6KhemqFf25zqK4A/w5OZFJA7FD25fNebP0ygglDHLfCMBDg==" length="192310" type="application/octet-stream"/>
+      </sparkle:deltas>
+    </item>
+    <item>
       <title>NotchHub 0.9.8</title>
       <description><![CDATA[瀏海更順：AI 執行中的閃閃不再拖慢展開；在 Adobe 等設計軟體複製不再卡住]]></description>
       <pubDate>Sun, 06 Dec 2026 15:20:53 +0000</pubDate>
