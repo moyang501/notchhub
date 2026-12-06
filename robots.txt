@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://notchhub.link/sitemap.xml
