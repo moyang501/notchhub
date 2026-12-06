@@ -3,6 +3,18 @@
   <channel>
     <title>NotchHub</title>
     <item>
+      <title>NotchHub 0.9.2</title>
+      <description><![CDATA[AI 權限按鈕（Claude Code／Codex／Gemini CLI 可在瀏海按允許或拒絕）；設定頁重新整理；官網改為 notchhub.link]]></description>
+      <pubDate>Sun, 06 Dec 2026 11:23:19 +0000</pubDate>
+      <sparkle:version>10</sparkle:version>
+      <sparkle:shortVersionString>0.9.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.2/NotchHub.dmg" sparkle:edSignature="Bgas5zwPzS4/bmilqtDwsPZCh8QUAgXBHUHhtqG8tthmDxjAwRbjtgoNCNLoZvC4Nw4DOC56jOkRlEwUKN5MBQ==" length="46490639" type="application/octet-stream"/>
+      <sparkle:deltas>
+        <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.2/NotchHub-9-10.delta" sparkle:deltaFrom="9" sparkle:edSignature="/gEOLs/CYnQ/gEFCChTnWYvSRIgJOocRHSXKYA/l4SznH/Tw6MenpkeMDmpAp1pMx155PEXXgCWZqA1Gqw4xBQ==" length="398950" type="application/octet-stream"/>
+      </sparkle:deltas>
+    </item>
+    <item>
       <title>NotchHub 0.9.1</title>
       <description><![CDATA[臉部登錄角度門檻放寬，斜角更容易拍到；診斷紀錄改為存檔]]></description>
       <pubDate>Sat, 05 Dec 2026 03:18:28 +0000</pubDate>
