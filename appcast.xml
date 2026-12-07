@@ -3,6 +3,18 @@
   <channel>
     <title>NotchHub</title>
     <item>
+      <title>NotchHub 0.9.11</title>
+      <description><![CDATA[AI 完成通知：切回執行 AI 的 App 就會消除，背景開始的對話也一樣]]></description>
+      <pubDate>Mon, 07 Dec 2026 07:58:36 +0000</pubDate>
+      <sparkle:version>19</sparkle:version>
+      <sparkle:shortVersionString>0.9.11</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.11/NotchHub.dmg" sparkle:edSignature="0lxUAf/eDxQVEu72r3WxuH+C9awEMsWDqqDA4cNm1LCqc24mTbuyV6tgSrY3RSsCoh7PE2nVxJvWHCW18+vFBA==" length="46428355" type="application/octet-stream"/>
+      <sparkle:deltas>
+        <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.11/NotchHub-18-19.delta" sparkle:deltaFrom="18" sparkle:edSignature="SgY3I7vP1Pqxy6z5arSEf9kMcitMnSLG+ZiJ9PB87G96b6QdWP+f6Zt22q8t/ek+ZW5RgBGcvsmKVsZRWj3fBA==" length="199374" type="application/octet-stream"/>
+      </sparkle:deltas>
+    </item>
+    <item>
       <title>NotchHub 0.9.10</title>
       <description><![CDATA[剪貼簿：修正大量文字造成展開卡頓、複製打勾對應正確的項目、新增全部清除按鈕]]></description>
       <pubDate>Sun, 06 Dec 2026 17:36:44 +0000</pubDate>
