@@ -3,6 +3,18 @@
   <channel>
     <title>NotchHub</title>
     <item>
+      <title>NotchHub 0.9.13</title>
+      <description><![CDATA[AI 狀態改成像素臭臉怪：執行中敲榔頭、跑太久雙手狂敲噴汗、等你允許時踏步、完成舉旗、太久沒看就睡著；顏色跟著 Claude／Codex／Gemini；權限頁補充輔助使用的重新加入說明]]></description>
+      <pubDate>Tue, 08 Dec 2026 18:42:17 +0000</pubDate>
+      <sparkle:version>21</sparkle:version>
+      <sparkle:shortVersionString>0.9.13</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.13/NotchHub.dmg" sparkle:edSignature="WNAlYJvmlSV7EnZ7CzYt1+QukF/tYfzV0VSMp9EB2e2iIi4SwOC3JmrKm3o2oBMUBWzI2py3ubGT1VF+JDu2AA==" length="46533578" type="application/octet-stream"/>
+      <sparkle:deltas>
+        <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.13/NotchHub-20-21.delta" sparkle:deltaFrom="20" sparkle:edSignature="n3pF2DsasggXErHd/WoL73dj32Pl+G7DhH+bz4+DyuemapoAGYbzrql1XGIZuWvF6aT/FO5pOnPdeYWrYB3XAg==" length="446634" type="application/octet-stream"/>
+      </sparkle:deltas>
+    </item>
+    <item>
       <title>NotchHub 0.9.12</title>
       <description><![CDATA[5j4up 救援：打錯成英文的注音一鍵轉回中文（⌃⌥Z）；行事曆邀請可在瀏海直接接受或拒絕，不再被當成來電；AI 執行中改顯示正在使用的 App 圖示]]></description>
       <pubDate>Tue, 08 Dec 2026 16:28:44 +0000</pubDate>
