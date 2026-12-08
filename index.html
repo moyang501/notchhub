@@ -78,7 +78,11 @@
   /* ---------- MacBook ----------
      Proportions follow a 16" MacBook Pro: the screen is 3456×2234, and the screenshot in the notch is a real
      capture of NotchHub's home (2176 px wide = 62.96% of the screen). Everything inside uses cqw so it scales. */
-  .mac { width: min(1040px, 94vw); margin: 72px auto 0; position: relative; }
+  /* The hero shows the laptop zoomed in and cropped to the top of the screen, so the notch reads big. */
+  .hero { --w: min(1560px, 128vw); }
+  .shot { height: calc(var(--w) * .4); margin-top: 64px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+  .mac { width: var(--w); position: relative; left: 50%; translate: -50% 0; }
   .lid { position: relative; background: #0a0a0c; border-radius: 3.2% 3.2% 1% 1% / 4.6% 4.6% 1.4% 1.4%;
     padding: 1.35% 1.35% 2.4%;
     box-shadow: 0 0 0 1.5px #3a3a40, 0 0 0 3px #b9bcc4, 0 0 0 4px #8d9098, 0 60px 120px -40px rgba(18,17,22,.55); }
@@ -132,16 +136,96 @@
   .head p { font-size: 19px; color: var(--ink-2); }
   .kicker { font: 600 14px var(--body); letter-spacing: .08em; color: var(--blue); margin-bottom: 16px; display: block; }
 
-  /* Features: compact icon grid */
-  .icons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-  .feat { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px 20px;
+  /* Headline features: one big section each, copy beside a demo screen whose notch shows the feature. */
+  .spot .wrap { display: grid; grid-template-columns: 5fr 6fr; gap: 72px; align-items: center; }
+  .spot.flip .copy { order: 2; }
+  .spot + .spot { padding-top: 0; }
+  .spot .head h2 { font-size: clamp(36px, 4.4vw, 58px); }
+  .ticks { list-style: none; padding: 0; margin-top: 24px; display: grid; gap: 10px; color: var(--ink-2); }
+  .ticks li { display: flex; gap: 12px; align-items: baseline; }
+  .ticks li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); translate: 0 -2px; }
+  code { font: 600 .92em ui-monospace, "SF Mono", Menlo, monospace; background: color-mix(in oklch, var(--ink) 7%, var(--paper));
+    padding: 1px 6px; border-radius: 6px; }
+  kbd { display: inline-grid; place-items: center; min-width: 1.7em; padding: 0 .35em; margin: 0 2px; border-radius: 6px; font: 600 .9em var(--body);
+    background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 2px 0 var(--line); }
+  .demo { position: relative; aspect-ratio: 6 / 5; border-radius: 28px; overflow: hidden; container-type: inline-size; color: #fff;
+    background:
+      radial-gradient(60% 70% at 15% 90%, oklch(0.7 0.17 230 / .9), transparent 60%),
+      radial-gradient(55% 60% at 90% 80%, oklch(0.6 0.22 290 / .9), transparent 60%),
+      linear-gradient(160deg, oklch(0.3 0.1 262), oklch(0.18 0.06 280));
+    box-shadow: 0 50px 90px -40px color-mix(in oklch, var(--blue) 60%, transparent); }
+  .island { position: absolute; top: 0; left: 50%; translate: -50% 0; width: 74cqw; z-index: 2; background: #000;
+    border-radius: 0 0 5cqw 5cqw; padding: 4cqw 5cqw 5cqw; font-size: 3.4cqw; line-height: 1.4; }
+  .island .muted, .demo .muted { color: rgba(255,255,255,.55); }
+
+  /* 5j4up demo: a note window; the capsule pops up under the gibberish. */
+  .note { position: absolute; left: 9cqw; right: 9cqw; top: 16cqw; bottom: 12cqw; border-radius: 3cqw; color: var(--ink);
+    background: rgba(250,250,252,.92); box-shadow: 0 4cqw 8cqw -2cqw rgba(0,0,0,.45); padding: 3cqw 5cqw; }
+  .note .bar { display: flex; gap: 1.2cqw; margin-bottom: 5cqw; }
+  .note .bar i { width: 1.8cqw; height: 1.8cqw; border-radius: 50%; background: #d9d9de; }
+  .note h4 { font: 700 4.4cqw var(--body); margin-bottom: 2cqw; }
+  .note .line { font-size: 5.6cqw; font-weight: 600; position: relative; }
+  .typo { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .fix { display: none; }
+  .caret { display: inline-block; width: .3cqw; height: 5.4cqw; background: var(--blue); vertical-align: -.8cqw; margin-left: .3cqw;
+    animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .keys { position: absolute; right: 5cqw; bottom: 4cqw; display: flex; gap: 1cqw; font-size: 4cqw; }
+  .keys kbd { transition: transform .15s, background .15s, color .15s; }
+  .capsule { position: absolute; left: 4cqw; top: 27cqw; display: flex; gap: 1cqw; align-items: center; padding: 1.4cqw; border-radius: 99px;
+    font-size: 3.8cqw; font-weight: 600; color: var(--ink); background: rgba(255,255,255,.55);
+    backdrop-filter: blur(2cqw) saturate(1.8); -webkit-backdrop-filter: blur(2cqw) saturate(1.8);
+    box-shadow: inset 0 0 0 .25cqw rgba(255,255,255,.9), 0 3cqw 6cqw -2cqw rgba(30,40,90,.45);
+    opacity: 0; transform: translateY(-2cqw) scale(.9); transition: .35s var(--ease); }
+  .capsule span { padding: .8cqw 2.4cqw; border-radius: 99px; }
+  .capsule .on { background: var(--blue); color: #fff; }
+  .capsule .on { background: none; color: var(--ink); font-size: 4.4cqw; padding-right: 8cqw; }
+  .capsule .muted-d { color: var(--ink-2); font-size: 3cqw; }
+  .capsule .ok { color: var(--blue); font-size: 3cqw; }
+  .zy[data-s="1"] .keys kbd { transform: translateY(.5cqw); background: var(--blue); color: #fff; }
+  .zy[data-s="2"] .typo { text-decoration: underline 2px var(--blue); text-underline-offset: 1cqw; }
+  .zy[data-s="2"] .capsule { opacity: 1; transform: none; }
+  .zy[data-s="3"] .typo { display: none; }
+  .zy[data-s="3"] .fix { display: inline; }
+  .notch { position: absolute; top: 0; left: 50%; translate: -50% 0; width: 40cqw; height: 7.5cqw; background: #000; z-index: 3;
+    border-radius: 0 0 2.6cqw 2.6cqw; display: flex; align-items: center; justify-content: space-between; padding: 0 3cqw; }
+  .notch i { width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: #1c2233; }
+  .tag { font: 700 2.4cqw ui-monospace, Menlo, monospace; color: rgba(255,255,255,.85);
+    border: .25cqw solid rgba(255,255,255,.7); border-radius: 1cqw; padding: 0 1cqw; }
+
+  /* AI demo: a permission prompt in the notch over a terminal. */
+  .ai .island b { font-size: 3.8cqw; }
+  .ai .row { display: flex; align-items: center; gap: 2cqw; }
+  .ai .dot { width: 2cqw; height: 2cqw; border-radius: 50%; background: #ff9f0a; box-shadow: 0 0 2cqw #ff9f0a; }
+  .ai .cmd { margin: 3cqw 0; padding: 2.4cqw 3cqw; border-radius: 2.4cqw; background: rgba(255,255,255,.1);
+    font: 500 3.4cqw ui-monospace, "SF Mono", Menlo, monospace; }
+  .ai .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; }
+  .ai .btns span { text-align: center; padding: 1.8cqw; border-radius: 99px; background: rgba(255,255,255,.14); font-weight: 600; }
+  .ai .btns .yes { background: #fff; color: #000; }
+  .term { position: absolute; left: 7cqw; right: 7cqw; bottom: 7cqw; height: 28cqw; border-radius: 3cqw; padding: 3cqw 4cqw;
+    background: rgba(12,12,18,.82); font: 500 3cqw/1.7 ui-monospace, "SF Mono", Menlo, monospace; color: rgba(255,255,255,.7); }
+  .term b { color: #7ee787; font-weight: 500; }
+  .chips { position: absolute; right: 7cqw; top: 36cqw; display: flex; gap: 1.6cqw; font-size: 3cqw; z-index: 1; }
+  .chips span { background: rgba(0,0,0,.75); padding: 1cqw 2.6cqw; border-radius: 99px; }
+
+  /* Face unlock demo: lock screen, the notch scans and says hi. */
+  .fu .island { display: flex; align-items: center; gap: 4cqw; width: 64cqw; }
+  .fu .scan { width: 13cqw; height: 13cqw; flex: none; }
+  .fu .scan svg { width: 100%; height: 100%; stroke: #30d158; fill: none; stroke-width: 2.4; stroke-linecap: round; }
+  .fu .island b { display: block; font-size: 4.4cqw; }
+  .clock { position: absolute; inset: 30cqw 0 auto; text-align: center; font: 700 17cqw/1 var(--display); letter-spacing: -.02em; }
+  .clock small { display: block; font: 600 4cqw var(--body); margin-bottom: 1cqw; opacity: .8; }
+
+  /* Secondary features: compact grid */
+  .icons { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .feat { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px 18px;
     transition: transform .35s var(--ease), box-shadow .35s; }
   .feat:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px color-mix(in oklch, var(--ink) 35%, transparent); }
-  .feat .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
-    background: color-mix(in oklch, var(--blue) 12%, #fff); margin-bottom: 16px; }
-  .feat svg { width: 24px; height: 24px; stroke: var(--blue); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .feat b { display: block; font-size: 17px; }
-  .feat span { font-size: 14px; color: var(--ink-2); line-height: 1.5; display: block; margin-top: 4px; }
+  .feat .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+    background: color-mix(in oklch, var(--blue) 12%, #fff); margin-bottom: 14px; }
+  .feat svg { width: 22px; height: 22px; stroke: var(--blue); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .feat b { display: block; font-size: 16px; }
+  .feat span { font-size: 13px; color: var(--ink-2); line-height: 1.5; display: block; margin-top: 4px; }
 
   /* Slap */
   .slap { background: var(--ink); color: var(--paper); overflow: hidden; }
@@ -202,9 +286,20 @@
 
   @media (max-width: 900px) {
     .nav nav { display: none; }
-    .icons { grid-template-columns: repeat(2, 1fr); }
-    .slap .wrap, .price .wrap { grid-template-columns: 1fr; }
+    .icons { grid-template-columns: repeat(3, 1fr); }
+    .slap .wrap, .price .wrap, .spot .wrap { grid-template-columns: 1fr; gap: 40px; }
+    .spot.flip .copy { order: 0; }
     .window { display: none; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 20px; }
+    section { padding: 88px 0; }
+    .hero { --w: 150vw; padding-top: 56px; }
+    .hero .lead { font-size: 18px; }
+    .icons { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .feat { padding: 14px; border-radius: 14px; }
+    .feat .ic { width: 32px; height: 32px; border-radius: 10px; margin-bottom: 10px; }
+    .feat svg { width: 18px; height: 18px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -217,7 +312,7 @@
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#"><img src="assets/icon.png" alt="">NotchHub</a>
-    <nav><a href="#features">功能</a><a href="#slap">打他</a><a href="#price">價格</a><a href="#faq">常見問題</a><a href="en/" hreflang="en" lang="en">English</a></nav>
+    <nav><a href="#features">功能</a><a href="#slap">打他</a><a href="#more">更多</a><a href="#price">價格</a><a href="#faq">常見問題</a><a href="en/" hreflang="en" lang="en">English</a></nav>
     <a class="btn primary" data-link="download" href="#">免費下載</a>
   </div>
 </header>
@@ -227,7 +322,7 @@
     <div class="wrap">
       <span class="eyebrow">macOS 15+ · 免費試用 7 天</span>
       <h1>你的瀏海，<br>終於<em>有點用</em>了。</h1>
-      <p class="lead">音樂、行事曆、剪貼簿、抽屜、壓圖、AirDrop、來電與臉部解鎖，全部收進 MacBook 的瀏海。附一張欠打的臭臉，真的可以打。</p>
+      <p class="lead">忘了切注音的救援、Claude Code 授權、臉部解鎖，加上音樂、行事曆、剪貼簿、AirDrop，全部收進 MacBook 的瀏海。附一張欠打的臭臉，真的可以打。</p>
       <div class="cta">
         <a class="btn primary" data-link="download" href="#">下載並免費試用</a>
         <a class="btn ghost" data-link="buy" href="#">US$6.99 買斷</a>
@@ -235,6 +330,7 @@
       <p class="fine">不用註冊，不用信用卡。</p>
     </div>
 
+    <div class="shot">
     <div class="mac" id="mac">
       <div class="lid">
         <div class="screen">
@@ -256,26 +352,78 @@
       </div>
       <div class="base"></div>
     </div>
+    </div>
     <p class="hint">這是 NotchHub 的真實畫面。把滑鼠移到瀏海上，或點一下開合。</p>
   </div>
 
-  <section id="features">
+  <section class="spot" id="features">
     <div class="wrap">
-      <div class="head reveal">
-        <span class="kicker">功能</span>
-        <h2>十件小事，<br>全部收進瀏海。</h2>
+      <div class="copy reveal">
+        <div class="head" style="margin-bottom:0">
+          <span class="kicker">5j4up 救援 · 新功能</span>
+          <h2>忘了切注音？<br>按一下就救回來。</h2>
+          <p>打完一串 <code>su3cl3</code> 才發現輸入法沒切。游標停在後面按 <kbd>⌃</kbd><kbd>⌥</kbd><kbd>Z</kbd>，一顆玻璃膠囊就地彈出，用系統注音把它轉成中文，按 Enter 或點「確認」就換成「你好」。</p>
+        </div>
+        <ul class="ticks">
+          <li>備忘錄、Chrome、LINE、Claude 桌面版都能用</li>
+          <li>用 macOS 內建注音轉換，不用另外裝輸入法</li>
+          <li>快捷鍵可以在設定裡改</li>
+          <li>開著的時候，瀏海裡會有一個小小的 5j4up 標記</li>
+        </ul>
       </div>
-      <div class="icons reveal">
-        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><b>音樂</b><span>封面、隨機、重複、拖曳跳轉</span></div>
-        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg></div><b>番茄鐘</b><span>專心 25 分鐘</span></div>
-        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><b>行事曆</b><span>兩指滑日期，有事亮點</span></div>
-        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div><b>剪貼簿</b><span>記住最近 6 筆</span></div>
-        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg></div><b>抽屜</b><span>檔案先顧著，拖出即搬</span></div>
-        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></div><b>壓扁它</b><span>9 MB 照片 → 354 KB</span></div>
-        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M8.5 14.5a5 5 0 0 1 7 0M5.5 11.5a9.2 9.2 0 0 1 13 0M2.5 8.5a13.4 13.4 0 0 1 19 0"/></svg></div><b>AirDrop</b><span>丟上瀏海就傳</span></div>
-        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><b>來電</b><span>iPhone 來電秀名字</span></div>
-        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M9 9h.01M15 9h.01M9 15c1.5 1.2 4.5 1.2 6 0"/></svg></div><b>臉部解鎖</b><span>看一眼就解鎖</span></div>
-        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></div><b>音量亮度</b><span>漂亮的進度條</span></div>
+      <div class="demo zy reveal" id="zy" data-s="0" aria-hidden="true">
+        <div class="notch"><span class="tag">5j4up</span><i></i></div>
+        <div class="note">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <h4>給小美</h4>
+          <p class="line"><span class="typo">su3cl3</span><span class="fix">你好</span><span class="caret"></span></p>
+          <div class="capsule"><span class="on">你好</span><span class="muted-d">esc 取消</span><span class="ok">↩ 確認</span></div>
+          <div class="keys"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>Z</kbd></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="spot flip">
+    <div class="wrap">
+      <div class="copy reveal">
+        <div class="head" style="margin-bottom:0">
+          <span class="kicker">AI 工具</span>
+          <h2>Claude 要權限，<br>在瀏海按允許。</h2>
+          <p>Claude Code、Codex、Gemini CLI 工作時，收合的瀏海會顯示「執行中」，做完顯示「完成」。AI 要執行指令或改檔案時，瀏海直接跳出「允許／拒絕」，不用切回終端機。</p>
+        </div>
+        <ul class="ticks">
+          <li>設定裡按「連接」就裝好 hook，原設定檔會留備份</li>
+          <li>30 秒沒按，就照常回到終端機詢問</li>
+        </ul>
+      </div>
+      <div class="demo ai reveal" aria-hidden="true">
+        <div class="island">
+          <div class="row"><span class="dot"></span><b>Claude Code</b><span class="muted">要執行指令</span></div>
+          <div class="cmd">npm run build</div>
+          <div class="btns"><span>拒絕</span><span class="yes">允許</span></div>
+        </div>
+        <div class="chips"><span>Codex · 執行中</span><span>Gemini CLI · 完成</span></div>
+        <div class="term">~/app <b>❯</b> claude<br>● 我來修好建置錯誤…<br>● 改了 3 個檔案<br>○ 等待你的同意</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="spot">
+    <div class="wrap">
+      <div class="copy reveal">
+        <div class="head" style="margin-bottom:0">
+          <span class="kicker">臉部解鎖</span>
+          <h2>看一眼，<br>就進去了。</h2>
+          <p>螢幕喚醒或按空白鍵時，瀏海看到是你就幫你解鎖，不用再打密碼。辨識全部在你的 Mac 上跑，臉部資料不會離開這台電腦。</p>
+        </div>
+      </div>
+      <div class="demo fu reveal" aria-hidden="true">
+        <div class="island">
+          <div class="scan"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M9 9h.01M15 9h.01M9 15c1.5 1.2 4.5 1.2 6 0"/></svg></div>
+          <div><b>嗨，又是你</b><span class="muted">已解鎖</span></div>
+        </div>
+        <div class="clock"><small>12月8日 星期二</small>14:02</div>
       </div>
     </div>
   </section>
@@ -341,6 +489,29 @@
     </div>
   </section>
 
+  <section id="more">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="kicker">還有這些</span>
+        <h2>一堆小事，<br>也都收進瀏海。</h2>
+      </div>
+      <div class="icons reveal">
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><b>音樂</b><span>封面、隨機、重複、拖曳跳轉</span></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg></div><b>番茄鐘</b><span>專心 25 分鐘</span></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><b>行事曆</b><span>兩指滑日期，有事亮點</span></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div><b>剪貼簿</b><span>記住最近 6 筆</span></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg></div><b>雜物抽屜</b><span>檔案先顧著，拖出即搬</span></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></div><b>壓扁它</b><span>9 MB 照片 → 354 KB</span></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M8.5 14.5a5 5 0 0 1 7 0M5.5 11.5a9.2 9.2 0 0 1 13 0M2.5 8.5a13.4 13.4 0 0 1 19 0"/></svg></div><b>AirDrop</b><span>丟上瀏海就傳</span></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><b>來電與通知</b><span>iPhone 來電秀名字</span></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></div><b>音量亮度</b><span>漂亮的進度條</span></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><b>筆記</b><span>想罵什麼寫這裡，自動存</span></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div><b>照鏡子</b><span>開會前先看一下自己</span></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M9 4h6v2a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1zM8 21h8"/></svg></div><b>沒瀏海也行</b><span>沒瀏海的 Mac 送你一個假的</span></div>
+      </div>
+    </div>
+  </section>
+
   <section class="price" id="price">
     <div class="wrap">
       <div class="head reveal" style="margin-bottom:0">
@@ -378,7 +549,7 @@
 <footer>
   <div class="wrap">
     <div><strong style="color:var(--ink)">NotchHub</strong> © 2026</div>
-    <p>臉部解鎖改自 Glance（MIT License）。辨識模型 SFace（OpenCV Zoo，Apache License 2.0）。拍打叫聲由 Elijahbaby 錄製（Freesound，CC0）。自動更新使用 Sparkle（MIT License）。</p>
+    <p>臉部解鎖使用 Glance（MIT License）。辨識模型 SFace（OpenCV Zoo，Apache License 2.0）。拍打叫聲由 Elijahbaby 錄製（Freesound，CC0）。自動更新使用 Sparkle（MIT License）。</p>
   </div>
 </footer>
 
@@ -397,6 +568,12 @@
   mac.querySelector(".screen").addEventListener("mouseleave", () => mac.classList.remove("open"));
   hit.addEventListener("click", () => mac.classList.toggle("open"));
   hit.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); mac.classList.toggle("open"); } });
+
+  // 5j4up demo: typed → ⌃⌥Z → pick → replaced, on a loop.
+  const zy = document.getElementById("zy");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let s = 0; setInterval(() => zy.dataset.s = s = (s + 1) % 4, 1500);
+  } else zy.dataset.s = 2;
 
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: .15 });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));

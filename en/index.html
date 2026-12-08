@@ -37,7 +37,7 @@
     --ink-2: color-mix(in oklch, var(--ink) 62%, var(--paper));
     --line: color-mix(in oklch, var(--ink) 12%, var(--paper));
     --display: "Bricolage Grotesque", "PingFang TC", "Noto Sans TC", sans-serif;
-    --body: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --body: "PingFang TC", "Noto Sans TC", -apple-system, sans-serif;
     --ease: cubic-bezier(.2, .9, .25, 1.15);
   }
   * { box-sizing: border-box; margin: 0; }
@@ -78,7 +78,11 @@
   /* ---------- MacBook ----------
      Proportions follow a 16" MacBook Pro: the screen is 3456×2234, and the screenshot in the notch is a real
      capture of NotchHub's home (2176 px wide = 62.96% of the screen). Everything inside uses cqw so it scales. */
-  .mac { width: min(1040px, 94vw); margin: 72px auto 0; position: relative; }
+  /* The hero shows the laptop zoomed in and cropped to the top of the screen, so the notch reads big. */
+  .hero { --w: min(1560px, 128vw); }
+  .shot { height: calc(var(--w) * .4); margin-top: 64px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+  .mac { width: var(--w); position: relative; left: 50%; translate: -50% 0; }
   .lid { position: relative; background: #0a0a0c; border-radius: 3.2% 3.2% 1% 1% / 4.6% 4.6% 1.4% 1.4%;
     padding: 1.35% 1.35% 2.4%;
     box-shadow: 0 0 0 1.5px #3a3a40, 0 0 0 3px #b9bcc4, 0 0 0 4px #8d9098, 0 60px 120px -40px rgba(18,17,22,.55); }
@@ -132,16 +136,96 @@
   .head p { font-size: 19px; color: var(--ink-2); }
   .kicker { font: 600 14px var(--body); letter-spacing: .08em; color: var(--blue); margin-bottom: 16px; display: block; }
 
-  /* Features: compact icon grid */
-  .icons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-  .feat { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px 20px;
+  /* Headline features: one big section each, copy beside a demo screen whose notch shows the feature. */
+  .spot .wrap { display: grid; grid-template-columns: 5fr 6fr; gap: 72px; align-items: center; }
+  .spot.flip .copy { order: 2; }
+  .spot + .spot { padding-top: 0; }
+  .spot .head h2 { font-size: clamp(36px, 4.4vw, 58px); }
+  .ticks { list-style: none; padding: 0; margin-top: 24px; display: grid; gap: 10px; color: var(--ink-2); }
+  .ticks li { display: flex; gap: 12px; align-items: baseline; }
+  .ticks li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); translate: 0 -2px; }
+  code { font: 600 .92em ui-monospace, "SF Mono", Menlo, monospace; background: color-mix(in oklch, var(--ink) 7%, var(--paper));
+    padding: 1px 6px; border-radius: 6px; }
+  kbd { display: inline-grid; place-items: center; min-width: 1.7em; padding: 0 .35em; margin: 0 2px; border-radius: 6px; font: 600 .9em var(--body);
+    background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 2px 0 var(--line); }
+  .demo { position: relative; aspect-ratio: 6 / 5; border-radius: 28px; overflow: hidden; container-type: inline-size; color: #fff;
+    background:
+      radial-gradient(60% 70% at 15% 90%, oklch(0.7 0.17 230 / .9), transparent 60%),
+      radial-gradient(55% 60% at 90% 80%, oklch(0.6 0.22 290 / .9), transparent 60%),
+      linear-gradient(160deg, oklch(0.3 0.1 262), oklch(0.18 0.06 280));
+    box-shadow: 0 50px 90px -40px color-mix(in oklch, var(--blue) 60%, transparent); }
+  .island { position: absolute; top: 0; left: 50%; translate: -50% 0; width: 74cqw; z-index: 2; background: #000;
+    border-radius: 0 0 5cqw 5cqw; padding: 4cqw 5cqw 5cqw; font-size: 3.4cqw; line-height: 1.4; }
+  .island .muted, .demo .muted { color: rgba(255,255,255,.55); }
+
+  /* 5j4up demo: a note window; the capsule pops up under the gibberish. */
+  .note { position: absolute; left: 9cqw; right: 9cqw; top: 16cqw; bottom: 12cqw; border-radius: 3cqw; color: var(--ink);
+    background: rgba(250,250,252,.92); box-shadow: 0 4cqw 8cqw -2cqw rgba(0,0,0,.45); padding: 3cqw 5cqw; }
+  .note .bar { display: flex; gap: 1.2cqw; margin-bottom: 5cqw; }
+  .note .bar i { width: 1.8cqw; height: 1.8cqw; border-radius: 50%; background: #d9d9de; }
+  .note h4 { font: 700 4.4cqw var(--body); margin-bottom: 2cqw; }
+  .note .line { font-size: 5.6cqw; font-weight: 600; position: relative; }
+  .typo { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .fix { display: none; }
+  .caret { display: inline-block; width: .3cqw; height: 5.4cqw; background: var(--blue); vertical-align: -.8cqw; margin-left: .3cqw;
+    animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .keys { position: absolute; right: 5cqw; bottom: 4cqw; display: flex; gap: 1cqw; font-size: 4cqw; }
+  .keys kbd { transition: transform .15s, background .15s, color .15s; }
+  .capsule { position: absolute; left: 4cqw; top: 27cqw; display: flex; gap: 1cqw; align-items: center; padding: 1.4cqw; border-radius: 99px;
+    font-size: 3.8cqw; font-weight: 600; color: var(--ink); background: rgba(255,255,255,.55);
+    backdrop-filter: blur(2cqw) saturate(1.8); -webkit-backdrop-filter: blur(2cqw) saturate(1.8);
+    box-shadow: inset 0 0 0 .25cqw rgba(255,255,255,.9), 0 3cqw 6cqw -2cqw rgba(30,40,90,.45);
+    opacity: 0; transform: translateY(-2cqw) scale(.9); transition: .35s var(--ease); }
+  .capsule span { padding: .8cqw 2.4cqw; border-radius: 99px; }
+  .capsule .on { background: var(--blue); color: #fff; }
+  .capsule .on { background: none; color: var(--ink); font-size: 4.4cqw; padding-right: 8cqw; }
+  .capsule .muted-d { color: var(--ink-2); font-size: 3cqw; }
+  .capsule .ok { color: var(--blue); font-size: 3cqw; }
+  .zy[data-s="1"] .keys kbd { transform: translateY(.5cqw); background: var(--blue); color: #fff; }
+  .zy[data-s="2"] .typo { text-decoration: underline 2px var(--blue); text-underline-offset: 1cqw; }
+  .zy[data-s="2"] .capsule { opacity: 1; transform: none; }
+  .zy[data-s="3"] .typo { display: none; }
+  .zy[data-s="3"] .fix { display: inline; }
+  .notch { position: absolute; top: 0; left: 50%; translate: -50% 0; width: 40cqw; height: 7.5cqw; background: #000; z-index: 3;
+    border-radius: 0 0 2.6cqw 2.6cqw; display: flex; align-items: center; justify-content: space-between; padding: 0 3cqw; }
+  .notch i { width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: #1c2233; }
+  .tag { font: 700 2.4cqw ui-monospace, Menlo, monospace; color: rgba(255,255,255,.85);
+    border: .25cqw solid rgba(255,255,255,.7); border-radius: 1cqw; padding: 0 1cqw; }
+
+  /* AI demo: a permission prompt in the notch over a terminal. */
+  .ai .island b { font-size: 3.8cqw; }
+  .ai .row { display: flex; align-items: center; gap: 2cqw; }
+  .ai .dot { width: 2cqw; height: 2cqw; border-radius: 50%; background: #ff9f0a; box-shadow: 0 0 2cqw #ff9f0a; }
+  .ai .cmd { margin: 3cqw 0; padding: 2.4cqw 3cqw; border-radius: 2.4cqw; background: rgba(255,255,255,.1);
+    font: 500 3.4cqw ui-monospace, "SF Mono", Menlo, monospace; }
+  .ai .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; }
+  .ai .btns span { text-align: center; padding: 1.8cqw; border-radius: 99px; background: rgba(255,255,255,.14); font-weight: 600; }
+  .ai .btns .yes { background: #fff; color: #000; }
+  .term { position: absolute; left: 7cqw; right: 7cqw; bottom: 7cqw; height: 28cqw; border-radius: 3cqw; padding: 3cqw 4cqw;
+    background: rgba(12,12,18,.82); font: 500 3cqw/1.7 ui-monospace, "SF Mono", Menlo, monospace; color: rgba(255,255,255,.7); }
+  .term b { color: #7ee787; font-weight: 500; }
+  .chips { position: absolute; right: 7cqw; top: 36cqw; display: flex; gap: 1.6cqw; font-size: 3cqw; z-index: 1; }
+  .chips span { background: rgba(0,0,0,.75); padding: 1cqw 2.6cqw; border-radius: 99px; }
+
+  /* Face unlock demo: lock screen, the notch scans and says hi. */
+  .fu .island { display: flex; align-items: center; gap: 4cqw; width: 64cqw; }
+  .fu .scan { width: 13cqw; height: 13cqw; flex: none; }
+  .fu .scan svg { width: 100%; height: 100%; stroke: #30d158; fill: none; stroke-width: 2.4; stroke-linecap: round; }
+  .fu .island b { display: block; font-size: 4.4cqw; }
+  .clock { position: absolute; inset: 30cqw 0 auto; text-align: center; font: 700 17cqw/1 var(--display); letter-spacing: -.02em; }
+  .clock small { display: block; font: 600 4cqw var(--body); margin-bottom: 1cqw; opacity: .8; }
+
+  /* Secondary features: compact grid */
+  .icons { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .feat { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px 18px;
     transition: transform .35s var(--ease), box-shadow .35s; }
   .feat:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px color-mix(in oklch, var(--ink) 35%, transparent); }
-  .feat .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
-    background: color-mix(in oklch, var(--blue) 12%, #fff); margin-bottom: 16px; }
-  .feat svg { width: 24px; height: 24px; stroke: var(--blue); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .feat b { display: block; font-size: 17px; }
-  .feat span { font-size: 14px; color: var(--ink-2); line-height: 1.5; display: block; margin-top: 4px; }
+  .feat .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+    background: color-mix(in oklch, var(--blue) 12%, #fff); margin-bottom: 14px; }
+  .feat svg { width: 22px; height: 22px; stroke: var(--blue); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .feat b { display: block; font-size: 16px; }
+  .feat span { font-size: 13px; color: var(--ink-2); line-height: 1.5; display: block; margin-top: 4px; }
 
   /* Slap */
   .slap { background: var(--ink); color: var(--paper); overflow: hidden; }
@@ -202,9 +286,20 @@
 
   @media (max-width: 900px) {
     .nav nav { display: none; }
-    .icons { grid-template-columns: repeat(2, 1fr); }
-    .slap .wrap, .price .wrap { grid-template-columns: 1fr; }
+    .icons { grid-template-columns: repeat(3, 1fr); }
+    .slap .wrap, .price .wrap, .spot .wrap { grid-template-columns: 1fr; gap: 40px; }
+    .spot.flip .copy { order: 0; }
     .window { display: none; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 20px; }
+    section { padding: 88px 0; }
+    .hero { --w: 150vw; padding-top: 56px; }
+    .hero .lead { font-size: 18px; }
+    .icons { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .feat { padding: 14px; border-radius: 14px; }
+    .feat .ic { width: 32px; height: 32px; border-radius: 10px; margin-bottom: 10px; }
+    .feat svg { width: 18px; height: 18px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -217,7 +312,7 @@
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#"><img src="../assets/icon.png" alt="">NotchHub</a>
-    <nav><a href="#features">Features</a><a href="#slap">Slap it</a><a href="#price">Pricing</a><a href="#faq">FAQ</a><a href="../" hreflang="zh-Hant" lang="zh-Hant">中文</a></nav>
+    <nav><a href="#features">Features</a><a href="#slap">Slap it</a><a href="#more">More</a><a href="#price">Pricing</a><a href="#faq">FAQ</a><a href="../" hreflang="zh-Hant" lang="zh-Hant">中文</a></nav>
     <a class="btn primary" data-link="download" href="#">Free download</a>
   </div>
 </header>
@@ -227,7 +322,7 @@
     <div class="wrap">
       <span class="eyebrow">macOS 15+ · 7-day free trial</span>
       <h1>Your notch,<br>finally <em>useful</em>.</h1>
-      <p class="lead">Music, calendar, clipboard history, a file tray, image compression, AirDrop, calls and face unlock, all tucked into your MacBook’s notch. Plus a grumpy face you can actually slap.</p>
+      <p class="lead">Zhuyin typo rescue, Claude Code approvals, face unlock, plus music, calendar, clipboard history and AirDrop, all tucked into your MacBook’s notch. Plus a grumpy face you can actually slap.</p>
       <div class="cta">
         <a class="btn primary" data-link="download" href="#">Download free trial</a>
         <a class="btn ghost" data-link="buy" href="#">Buy for US$6.99</a>
@@ -235,6 +330,7 @@
       <p class="fine">No sign-up. No credit card.</p>
     </div>
 
+    <div class="shot">
     <div class="mac" id="mac">
       <div class="lid">
         <div class="screen">
@@ -256,26 +352,78 @@
       </div>
       <div class="base"></div>
     </div>
+    </div>
     <p class="hint">This is the real NotchHub. Hover over the notch, or click to open and close it.</p>
   </div>
 
-  <section id="features">
+  <section class="spot" id="features">
     <div class="wrap">
-      <div class="head reveal">
-        <span class="kicker">Features</span>
-        <h2>Ten little things,<br>all in the notch.</h2>
+      <div class="copy reveal">
+        <div class="head" style="margin-bottom:0">
+          <span class="kicker">5j4up rescue · New</span>
+          <h2>Forgot to switch to Zhuyin?<br>One shortcut fixes it.</h2>
+          <p>You typed <code>su3cl3</code> before noticing Zhuyin was off. Leave the cursor after it and press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>Z</kbd>: a Liquid Glass capsule pops up in place, converts it with the system Zhuyin input, and Enter (or Confirm) swaps it for 你好.</p>
+        </div>
+        <ul class="ticks">
+          <li>Works in Notes, Chrome, LINE and the Claude desktop app</li>
+          <li>Uses the Zhuyin input built into macOS, nothing else to install</li>
+          <li>Change the shortcut in Settings</li>
+          <li>While it’s on, a tiny 5j4up badge sits in the notch</li>
+        </ul>
       </div>
-      <div class="icons reveal">
-        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><b>Music</b><span>Art, shuffle, repeat, seek</span></div>
-        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg></div><b>Pomodoro</b><span>25 focused minutes</span></div>
-        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><b>Calendar</b><span>Swipe days, dots for events</span></div>
-        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div><b>Clipboard</b><span>Your last 6 copies</span></div>
-        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg></div><b>File tray</b><span>Park files, drag them out</span></div>
-        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></div><b>Compress</b><span>9 MB photo → 354 KB</span></div>
-        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M8.5 14.5a5 5 0 0 1 7 0M5.5 11.5a9.2 9.2 0 0 1 13 0M2.5 8.5a13.4 13.4 0 0 1 19 0"/></svg></div><b>AirDrop</b><span>Drop on the notch to send</span></div>
-        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><b>Calls</b><span>iPhone calls with caller name</span></div>
-        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M9 9h.01M15 9h.01M9 15c1.5 1.2 4.5 1.2 6 0"/></svg></div><b>Face unlock</b><span>Unlock with a glance</span></div>
-        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></div><b>Volume & brightness</b><span>A prettier HUD</span></div>
+      <div class="demo zy reveal" id="zy" data-s="0" aria-hidden="true">
+        <div class="notch"><span class="tag">5j4up</span><i></i></div>
+        <div class="note">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <h4>To Mei</h4>
+          <p class="line"><span class="typo">su3cl3</span><span class="fix">你好</span><span class="caret"></span></p>
+          <div class="capsule"><span class="on">你好</span><span class="muted-d">esc Cancel</span><span class="ok">↩ Confirm</span></div>
+          <div class="keys"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>Z</kbd></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="spot flip">
+    <div class="wrap">
+      <div class="copy reveal">
+        <div class="head" style="margin-bottom:0">
+          <span class="kicker">AI tools</span>
+          <h2>Claude needs permission?<br>Allow it from the notch.</h2>
+          <p>While Claude Code, Codex or Gemini CLI works, the closed notch shows “Working”, then “Done” when it finishes. When the AI wants to run a command or edit a file, the notch asks Allow / Deny, so you don’t have to switch back to the terminal.</p>
+        </div>
+        <ul class="ticks">
+          <li>Click “Connect” in Settings to install the hooks; your original config is backed up</li>
+          <li>No answer within 30 seconds? The terminal asks as usual</li>
+        </ul>
+      </div>
+      <div class="demo ai reveal" aria-hidden="true">
+        <div class="island">
+          <div class="row"><span class="dot"></span><b>Claude Code</b><span class="muted">wants to run</span></div>
+          <div class="cmd">npm run build</div>
+          <div class="btns"><span>Deny</span><span class="yes">Allow</span></div>
+        </div>
+        <div class="chips"><span>Codex · Working</span><span>Gemini CLI · Done</span></div>
+        <div class="term">~/app <b>❯</b> claude<br>● Fixing the build error…<br>● Edited 3 files<br>○ Waiting for your approval</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="spot">
+    <div class="wrap">
+      <div class="copy reveal">
+        <div class="head" style="margin-bottom:0">
+          <span class="kicker">Face unlock</span>
+          <h2>One look,<br>and you’re in.</h2>
+          <p>When the screen wakes or you press Space, the notch recognizes you and unlocks your Mac, no password typing. Recognition runs entirely on your Mac and your face data never leaves it.</p>
+        </div>
+      </div>
+      <div class="demo fu reveal" aria-hidden="true">
+        <div class="island">
+          <div class="scan"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M9 9h.01M15 9h.01M9 15c1.5 1.2 4.5 1.2 6 0"/></svg></div>
+          <div><b>Hi, it’s you</b><span class="muted">Unlocked</span></div>
+        </div>
+        <div class="clock"><small>Tuesday, December 8</small>2:02</div>
       </div>
     </div>
   </section>
@@ -341,6 +489,29 @@
     </div>
   </section>
 
+  <section id="more">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="kicker">And more</span>
+        <h2>All the little things,<br>in the notch too.</h2>
+      </div>
+      <div class="icons reveal">
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><b>Music</b><span>Art, shuffle, repeat, seek</span></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg></div><b>Pomodoro</b><span>25 focused minutes</span></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><b>Calendar</b><span>Swipe days, dots for events</span></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div><b>Clipboard</b><span>Your last 6 copies</span></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg></div><b>File tray</b><span>Park files, drag them out</span></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></div><b>Compress</b><span>9 MB photo → 354 KB</span></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M8.5 14.5a5 5 0 0 1 7 0M5.5 11.5a9.2 9.2 0 0 1 13 0M2.5 8.5a13.4 13.4 0 0 1 19 0"/></svg></div><b>AirDrop</b><span>Drop on the notch to send</span></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><b>Calls & notices</b><span>iPhone calls with caller name</span></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></div><b>Volume & brightness</b><span>A prettier HUD</span></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><b>Notes</b><span>Vent here, saved automatically</span></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div><b>Mirror</b><span>Check yourself before a call</span></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M9 4h6v2a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1zM8 21h8"/></svg></div><b>No notch? Fine</b><span>Macs without one get a virtual notch</span></div>
+      </div>
+    </div>
+  </section>
+
   <section class="price" id="price">
     <div class="wrap">
       <div class="head reveal" style="margin-bottom:0">
@@ -378,7 +549,7 @@
 <footer>
   <div class="wrap">
     <div><strong style="color:var(--ink)">NotchHub</strong> © 2026</div>
-    <p>Face unlock is adapted from Glance (MIT License). Face model: SFace (OpenCV Zoo, Apache License 2.0). Slap sounds recorded by Elijahbaby (Freesound, CC0). Updates by Sparkle (MIT License).</p>
+    <p>Face unlock uses Glance (MIT License). Face model: SFace (OpenCV Zoo, Apache License 2.0). Slap sounds recorded by Elijahbaby (Freesound, CC0). Updates by Sparkle (MIT License).</p>
   </div>
 </footer>
 
@@ -397,6 +568,12 @@
   mac.querySelector(".screen").addEventListener("mouseleave", () => mac.classList.remove("open"));
   hit.addEventListener("click", () => mac.classList.toggle("open"));
   hit.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); mac.classList.toggle("open"); } });
+
+  // 5j4up demo: typed → ⌃⌥Z → pick → replaced, on a loop.
+  const zy = document.getElementById("zy");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let s = 0; setInterval(() => zy.dataset.s = s = (s + 1) % 4, 1500);
+  } else zy.dataset.s = 2;
 
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: .15 });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
