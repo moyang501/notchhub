@@ -3,6 +3,18 @@
   <channel>
     <title>NotchHub</title>
     <item>
+      <title>NotchHub 0.9.14</title>
+      <description><![CDATA[臉部解鎖：喚醒後更快、更穩定出現，戴眼鏡或強光反射比較不會被誤判；多個 AI 同時跑時，臭臉怪顏色跟著還在跑的那個；AI 工具頁補充 Codex 要信任 hooks 的位置]]></description>
+      <pubDate>Wed, 09 Dec 2026 14:14:36 +0000</pubDate>
+      <sparkle:version>22</sparkle:version>
+      <sparkle:shortVersionString>0.9.14</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.14/NotchHub.dmg" sparkle:edSignature="Xj8PHzOS3zgZJY+cFxt8gGds39l0fjaPB57mqctC+eJ34vFycT585ne6TLJRaHs+/SNUVd21WPTaBpTkafSYCQ==" length="46609713" type="application/octet-stream"/>
+      <sparkle:deltas>
+        <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.14/NotchHub-21-22.delta" sparkle:deltaFrom="21" sparkle:edSignature="Ne6Blm7e6qJ/95emS4YXcDb1nVIuElNYtExdI2wQwqgH7T6ClWE8lydJPQgZVljOgDHUEbNEVYp4KOCiNlmYAQ==" length="433426" type="application/octet-stream"/>
+      </sparkle:deltas>
+    </item>
+    <item>
       <title>NotchHub 0.9.13</title>
       <description><![CDATA[AI 狀態改成像素臭臉怪：執行中敲榔頭、跑太久雙手狂敲噴汗、等你允許時踏步、完成舉旗、太久沒看就睡著；顏色跟著 Claude／Codex／Gemini；權限頁補充輔助使用的重新加入說明]]></description>
       <pubDate>Tue, 08 Dec 2026 18:42:17 +0000</pubDate>
