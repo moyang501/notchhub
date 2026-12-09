@@ -202,6 +202,14 @@
   .ai .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; }
   .ai .btns span { text-align: center; padding: 1.8cqw; border-radius: 99px; background: rgba(255,255,255,.14); font-weight: 600; }
   .ai .btns .yes { background: #fff; color: #000; }
+  /* AI mascot states: real sprites from the app, 1 px per cell, scaled up crisp. */
+  .moods { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 24px; }
+  @media (max-width: 560px) { .moods { grid-template-columns: repeat(3, 1fr); } }
+  .moods .px { height: 48px; max-width: 100%; object-fit: contain; }
+  .moods figure { margin: 0; min-width: 0; display: grid; justify-items: center; align-content: end; gap: 8px;
+    padding: 14px 8px 10px; border-radius: 16px; background: #000; color: rgba(255,255,255,.8); font-size: 12px; text-align: center; }
+  .px { image-rendering: pixelated; height: 64px; width: auto; }
+  .ai .island .px { height: 6cqw; }
   .term { position: absolute; left: 7cqw; right: 7cqw; bottom: 7cqw; height: 28cqw; border-radius: 3cqw; padding: 3cqw 4cqw;
     background: rgba(12,12,18,.82); font: 500 3cqw/1.7 ui-monospace, "SF Mono", Menlo, monospace; color: rgba(255,255,255,.7); }
   .term b { color: #7ee787; font-weight: 500; }
@@ -390,16 +398,17 @@
         <div class="head" style="margin-bottom:0">
           <span class="kicker">AI 工具</span>
           <h2>Claude 要權限，<br>在瀏海按允許。</h2>
-          <p>Claude Code、Codex、Gemini CLI 工作時，收合的瀏海會顯示「執行中」，做完顯示「完成」。AI 要執行指令或改檔案時，瀏海直接跳出「允許／拒絕」，不用切回終端機。</p>
+          <p>Claude Code、Codex、Gemini CLI 工作時，收合的瀏海會跑出一隻像素臭臉怪，看牠在幹嘛就知道 AI 跑到哪了；顏色跟著工具變（Claude 橘、Codex 白、Gemini 藍）。AI 要執行指令或改檔案時，瀏海直接跳出「允許／拒絕」，不用切回終端機。</p>
         </div>
         <ul class="ticks">
           <li>設定裡按「連接」就裝好 hook，原設定檔會留備份</li>
           <li>30 秒沒按，就照常回到終端機詢問</li>
         </ul>
+        <div class="moods"><figure><img class="px" src="assets/mascot-working.gif" alt="">執行中<br>敲榔頭</figure><figure><img class="px" src="assets/mascot-frantic.gif" alt="">跑太久<br>狂敲噴汗</figure><figure><img class="px" src="assets/mascot-waiting.gif" alt="">等你允許<br>原地踏步</figure><figure><img class="px" src="assets/mascot-done.gif" alt="">完成<br>舉旗</figure><figure><img class="px" src="assets/mascot-sleeping.gif" alt="">太久沒看<br>睡著了</figure></div>
       </div>
       <div class="demo ai reveal" aria-hidden="true">
         <div class="island">
-          <div class="row"><span class="dot"></span><b>Claude Code</b><span class="muted">要執行指令</span></div>
+          <div class="row"><img class="px" src="assets/mascot-waiting.gif" alt=""><b>Claude Code</b><span class="muted">要執行指令</span></div>
           <div class="cmd">npm run build</div>
           <div class="btns"><span>拒絕</span><span class="yes">允許</span></div>
         </div>

@@ -202,6 +202,14 @@
   .ai .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; }
   .ai .btns span { text-align: center; padding: 1.8cqw; border-radius: 99px; background: rgba(255,255,255,.14); font-weight: 600; }
   .ai .btns .yes { background: #fff; color: #000; }
+  /* AI mascot states: real sprites from the app, 1 px per cell, scaled up crisp. */
+  .moods { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 24px; }
+  @media (max-width: 560px) { .moods { grid-template-columns: repeat(3, 1fr); } }
+  .moods .px { height: 48px; max-width: 100%; object-fit: contain; }
+  .moods figure { margin: 0; min-width: 0; display: grid; justify-items: center; align-content: end; gap: 8px;
+    padding: 14px 8px 10px; border-radius: 16px; background: #000; color: rgba(255,255,255,.8); font-size: 12px; text-align: center; }
+  .px { image-rendering: pixelated; height: 64px; width: auto; }
+  .ai .island .px { height: 6cqw; }
   .term { position: absolute; left: 7cqw; right: 7cqw; bottom: 7cqw; height: 28cqw; border-radius: 3cqw; padding: 3cqw 4cqw;
     background: rgba(12,12,18,.82); font: 500 3cqw/1.7 ui-monospace, "SF Mono", Menlo, monospace; color: rgba(255,255,255,.7); }
   .term b { color: #7ee787; font-weight: 500; }
@@ -390,16 +398,17 @@
         <div class="head" style="margin-bottom:0">
           <span class="kicker">AI tools</span>
           <h2>Claude needs permission?<br>Allow it from the notch.</h2>
-          <p>While Claude Code, Codex or Gemini CLI works, the closed notch shows “Working”, then “Done” when it finishes. When the AI wants to run a command or edit a file, the notch asks Allow / Deny, so you don’t have to switch back to the terminal.</p>
+          <p>While Claude Code, Codex or Gemini CLI works, a pixel grumpy mascot shows up in the closed notch, and what it’s doing tells you where the AI is at. Its colour follows the tool (Claude orange, Codex white, Gemini blue). When the AI wants to run a command or edit a file, the notch asks Allow / Deny, so you don’t have to switch back to the terminal.</p>
         </div>
         <ul class="ticks">
           <li>Click “Connect” in Settings to install the hooks; your original config is backed up</li>
           <li>No answer within 30 seconds? The terminal asks as usual</li>
         </ul>
+        <div class="moods"><figure><img class="px" src="../assets/mascot-working.gif" alt="">Working<br>hammering</figure><figure><img class="px" src="../assets/mascot-frantic.gif" alt="">Over 5 min<br>sweating it</figure><figure><img class="px" src="../assets/mascot-waiting.gif" alt="">Needs you<br>stomping</figure><figure><img class="px" src="../assets/mascot-done.gif" alt="">Done<br>flag up</figure><figure><img class="px" src="../assets/mascot-sleeping.gif" alt="">Left unseen<br>asleep</figure></div>
       </div>
       <div class="demo ai reveal" aria-hidden="true">
         <div class="island">
-          <div class="row"><span class="dot"></span><b>Claude Code</b><span class="muted">wants to run</span></div>
+          <div class="row"><img class="px" src="../assets/mascot-waiting.gif" alt=""><b>Claude Code</b><span class="muted">wants to run</span></div>
           <div class="cmd">npm run build</div>
           <div class="btns"><span>Deny</span><span class="yes">Allow</span></div>
         </div>
