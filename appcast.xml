@@ -3,6 +3,18 @@
   <channel>
     <title>NotchHub</title>
     <item>
+      <title>NotchHub 0.9.16</title>
+      <description><![CDATA[<ul><li>修正：更新或重開 NotchHub 後，臉部解鎖會默默停用</li><li>現在啟動時會跳出 Touch ID，驗證一次就恢復臉部解鎖</li></ul>]]></description>
+      <pubDate>Thu, 10 Dec 2026 15:42:13 +0000</pubDate>
+      <sparkle:version>24</sparkle:version>
+      <sparkle:shortVersionString>0.9.16</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.16/NotchHub.dmg" sparkle:edSignature="CXgB98cFHmpZiw7/t7SrnNcavuqcNfMIc2+295WPcPegrzhOr9teRg9zC9CE2qdkAMj3oq7lylxjiTGv3YhSAA==" length="46617077" type="application/octet-stream"/>
+      <sparkle:deltas>
+        <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.16/NotchHub-23-24.delta" sparkle:deltaFrom="23" sparkle:edSignature="OkR8WRzzkkI1vgXoFBa/aiIB5aH1GQob7AkqYve4hpyBBWRPCw+IcWd64HnUD6iI3FZ4dVkGTkZ9qb4gKW6RDg==" length="266766" type="application/octet-stream"/>
+      </sparkle:deltas>
+    </item>
+    <item>
       <title>NotchHub 0.9.15</title>
       <description><![CDATA[<ul><li>新增釘選歌曲：瀏海收合時一直顯示封面、歌名、藝人與專輯</li><li>文字太長會像跑馬燈一樣捲動</li><li>可以按瀏海音樂卡片上的圖釘，或在「設定 → 音樂」開關</li><li>釘選時，AI 臭臉怪會移到右邊一起顯示</li></ul>]]></description>
       <pubDate>Thu, 10 Dec 2026 07:40:06 +0000</pubDate>
