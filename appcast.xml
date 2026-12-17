@@ -3,6 +3,18 @@
   <channel>
     <title>NotchHub</title>
     <item>
+      <title>NotchHub 0.9.17</title>
+      <description><![CDATA[<ul><li>壓扁它可以設定要瘦身幾 %（瀏海上按 −／+，或在設定的抽屜頁調）</li><li>壓縮後的圖片可以選要存到哪個資料夾，預設是下載項目</li></ul>]]></description>
+      <pubDate>Thu, 17 Dec 2026 15:36:44 +0000</pubDate>
+      <sparkle:version>25</sparkle:version>
+      <sparkle:shortVersionString>0.9.17</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.17/NotchHub.dmg" sparkle:edSignature="Na5tQZrcXsbhqSS6hlZ7d2r+2wSwcW2Jm8oaBukooGD7Asggixs0XgEhElIghz+RlnGRNXLYbXqyzJJ1XfHPBA==" length="46646198" type="application/octet-stream"/>
+      <sparkle:deltas>
+        <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.17/NotchHub-24-25.delta" sparkle:deltaFrom="24" sparkle:edSignature="it85NcTWWs+TnziGy4WFUzZqQ1fkjuabk5PsIhXI13vw0Xqx/Ekn/JmucJWlrtqmhWJGHbvFQtIBrjfhvQl+AQ==" length="419814" type="application/octet-stream"/>
+      </sparkle:deltas>
+    </item>
+    <item>
       <title>NotchHub 0.9.16</title>
       <description><![CDATA[<ul><li>修正：更新或重開 NotchHub 後，臉部解鎖會默默停用</li><li>現在啟動時會跳出 Touch ID，驗證一次就恢復臉部解鎖</li></ul>]]></description>
       <pubDate>Thu, 10 Dec 2026 15:42:13 +0000</pubDate>
