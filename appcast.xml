@@ -3,6 +3,18 @@
   <channel>
     <title>NotchHub</title>
     <item>
+      <title>NotchHub 0.9.19</title>
+      <description><![CDATA[<ul><li>修正解鎖後鏡頭燈一直亮著</li></ul>]]></description>
+      <pubDate>Fri, 18 Dec 2026 09:03:34 +0000</pubDate>
+      <sparkle:version>27</sparkle:version>
+      <sparkle:shortVersionString>0.9.19</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.19/NotchHub.dmg" sparkle:edSignature="wmRBo7Dd/PODn/LEIvNS2s1OrZ8rYS0fIFUtRNIoBP9jI2rxQ8vEQbljRwpxMZzlnfowGgvG8sEP/5yRHI4ICg==" length="46644965" type="application/octet-stream"/>
+      <sparkle:deltas>
+        <enclosure url="https://github.com/moyang501/notchhub/releases/download/v0.9.19/NotchHub-26-27.delta" sparkle:deltaFrom="26" sparkle:edSignature="0IWnkDyoEc3eAaYhVhKYOfTswIEUEQW89NbxLmihEpxvE79dRCrAkl4D/eBcjMwDj37hoVmbRIc3pLWfcdiKCA==" length="175526" type="application/octet-stream"/>
+      </sparkle:deltas>
+    </item>
+    <item>
       <title>NotchHub 0.9.18</title>
       <description><![CDATA[<ul><li>大量拖圖壓縮改在背景跑，瀏海會先收起來</li><li>收起的瀏海顯示壓縮進度（幾張/總數）</li><li>壓縮時降低優先權，電腦比較順</li></ul>]]></description>
       <pubDate>Fri, 18 Dec 2026 06:41:41 +0000</pubDate>
